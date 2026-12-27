@@ -41,9 +41,33 @@ order-processing-engine/
 
 Lihat [RUNBOOK.md](./RUNBOOK.md) untuk peta port, prosedur rilis SemVer, langkah rollback `< 3 menit`, panduan triage alert, dan hasil pencatatan MTTD/MTTR.
 
+## Ringkasan Hasil Pengujian
+
+| Pengujian | Hasil |
+|-----------|-------|
+| Unit Test & Coverage (`vitest`) | 17/17 lulus — 98,33% lines/statements, 100% functions, 86,31% branches |
+| CI & DevSecOps Gate (PR #1) | 5/5 hijau (`ESLint & Vitest`, `Docker Build`, `Gitleaks`, `npm audit`, `Trivy 0 HIGH/CRITICAL CVE`) |
+| Rilis SemVer & CD Pipeline | Tag `v1.1.0` — `CD Release Pipeline` sukses (GHCR) |
+| Beban Flash Sale | 906/906 `POST /api/v1/orders` sukses (HTTP 201), CPU 91,7%, Heap 27,99 MB, RPS 24,3 req/s |
+| MTTD (`HighCpuUtilization` FIRING) | 38,1 detik (terkirim ke Discord `Order Alert Bot`) |
+| MTTR (Rollback ke `v1.0.0`, tanpa `-v`) | 0,93 detik — 907/907 baris PostgreSQL tetap utuh |
+
 ## Bukti Pengujian (`docs/evidence/`)
 
-- `01-pipeline-green.png` — Pull Request dengan CI Gate & DevSecOps Gate hijau
-- `02-prometheus-up.png` — Target Prometheus (`order-api`, `cadvisor`, `node-exporter`) berstatus `UP`
-- `03-grafana-spike.png` — Lonjakan grafik CPU %, Memory Heap, dan RPS di Grafana
-- `04-alert-firing.png` — Notifikasi alert `FIRING` di Discord/Telegram pribadi
+### 1. Pull Request — CI Gate & DevSecOps Gate Hijau (`01-pipeline-green.png`)
+
+![PR #1 CI Gate dan DevSecOps Gate hijau](./docs/evidence/01-pipeline-green.png)
+
+### 2. Prometheus Targets UP (`02-prometheus-up.png`)
+
+![Prometheus targets order-api, cadvisor, node-exporter, dan prometheus UP](./docs/evidence/02-prometheus-up.png)
+
+### 3. Grafana — Lonjakan CPU %, Memory Heap/RSS, & RPS (`03-grafana-spike.png` & `03-grafana-rps.png`)
+
+![Grafana API CPU Utilization dan Node.js Memory Heap Used](./docs/evidence/03-grafana-spike.png)
+
+![Grafana HTTP Requests Per Second (RPS)](./docs/evidence/03-grafana-rps.png)
+
+### 4. Alertmanager → Discord `FIRING` & `RESOLVED` (`04-alert-firing.png`)
+
+![Notifikasi alert HighCpuUtilization FIRING dan RESOLVED di Discord](./docs/evidence/04-alert-firing.png)
