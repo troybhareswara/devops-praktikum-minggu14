@@ -17,7 +17,9 @@ async function refreshHealth() {
   try {
     const live = await fetchJson('/healthz/live');
     liveStatus.textContent = live.status.toUpperCase();
-    liveMeta.textContent = `service: ${live.service}`;
+    const releaseLabel = live.release ? ` | ${live.release}` : '';
+    const uptimeLabel = typeof live.uptimeSeconds === 'number' ? ` | uptime ${live.uptimeSeconds}s` : '';
+    liveMeta.textContent = `service: ${live.service}${releaseLabel}${uptimeLabel}`;
   } catch (err) {
     liveStatus.textContent = 'DOWN';
     liveMeta.textContent = err.message;

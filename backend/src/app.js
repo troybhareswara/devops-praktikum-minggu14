@@ -44,7 +44,12 @@ function createApp({
   app.get('/healthz/live', (_req, res) => {
     res.status(200).json({
       status: 'ok',
-      service: config.serviceName
+      service: config.serviceName,
+      version: config.appVersion,
+      release: `v${config.appVersion}`,
+      environment: config.nodeEnv,
+      uptimeSeconds: Math.round(process.uptime()),
+      timestamp: new Date().toISOString()
     });
   });
 
