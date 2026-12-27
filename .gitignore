@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+infra/ansible/vault.yml
+
+# Terraform state & vars
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+.terraform.lock.hcl
+
+# Node & builds
+node_modules/
+**/node_modules/
+coverage/
+**/coverage/
+dist/
+**/dist/
+
+# OS & editor
+.DS_Store
+*.log
+.vscode/
+.idea/

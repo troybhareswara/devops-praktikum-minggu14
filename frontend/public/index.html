@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Processing Engine Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Order Processing Engine</h1>
+      <p class="subtitle">Status operasional API, antrean BullMQ, dan simulasi beban Flash Sale</p>
+    </div>
+    <div id="health-badge" class="badge badge-loading">Checking...</div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <h2>Liveness</h2>
+        <p id="live-status" class="value">-</p>
+        <p id="live-meta" class="meta">Menunggu /healthz/live</p>
+      </div>
+      <div class="card">
+        <h2>Readiness</h2>
+        <p id="ready-status" class="value">-</p>
+        <p id="ready-meta" class="meta">Menunggu /healthz/ready</p>
+      </div>
+      <div class="card">
+        <h2>Total Orders (Recent)</h2>
+        <p id="orders-count" class="value">0</p>
+        <p id="stress-meta" class="meta">CPU Stress: idle</p>
+      </div>
+    </section>
+
+    <section class="actions-grid">
+      <form id="order-form" class="card">
+        <h2>Buat Order Baru</h2>
+        <label>Customer ID <input name="customerId" value="cust-flash-001" required /></label>
+        <label>Item SKU <input name="itemSku" value="FLASH-PHONE-01" required /></label>
+        <div class="row">
+          <label>Quantity <input name="quantity" type="number" min="1" value="1" required /></label>
+          <label>Unit Price <input name="unitPrice" type="number" min="0" value="2500000" required /></label>
+        </div>
+        <button type="submit">Kirim Order</button>
+        <p id="order-feedback" class="feedback"></p>
+      </form>
+
+      <div class="card">
+        <h2>Diagnostik & Monitoring</h2>
+        <p class="meta">Gunakan kontrol ini untuk memicu beban CPU singkat atau membuka panel telemetri.</p>
+        <button id="stress-btn" type="button" class="btn-warn">Mulai CPU Stress (30s)</button>
+        <p id="stress-feedback" class="feedback"></p>
+        <div class="links">
+          <a href="http://localhost:9090/targets" target="_blank" rel="noreferrer">Prometheus Targets</a>
+          <a href="http://localhost:3001" target="_blank" rel="noreferrer">Grafana Dashboard</a>
+          <a href="http://localhost:9093" target="_blank" rel="noreferrer">Alertmanager</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>Order Terbaru</h2>
+        <button id="refresh-btn" type="button" class="btn-secondary">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>SKU</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body">
+            <tr><td colspan="6" class="empty">Memuat data order...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname", "severity"]
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 5m
+  receiver: default-receiver
+
+receivers:
+  - name: default-receiver
+    # Untuk notifikasi Discord/Telegram nyata, isi konfigurasi lokal di luar Git
+    # menggunakan webhook_configs / telegram_configs agar token tidak bocor ke repositori.

@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: order-processing-dashboards
+    orgId: 1
+    folder: Order Processing Engine
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

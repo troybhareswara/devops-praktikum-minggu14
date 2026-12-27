@@ -1,0 +1,29 @@
+groups:
+  - name: order_processing_alerts
+    rules:
+      - alert: ApiServiceDown
+        expr: up{job="order-api"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Order API service is DOWN"
+          description: "Target order-api tidak dapat di-scrape oleh Prometheus selama > 15 detik."
+
+      - alert: HighCpuUtilization
+        expr: (rate(order_api_process_cpu_seconds_total{job="order-api"}[30s]) * 100) > 80
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU utilization on order-api (>80%)"
+          description: "CPU usage order-api saat ini {{ printf \"%.1f\" $value }}%, melebihi ambang 80%."
+
+      - alert: HighMemoryHeap
+        expr: (order_api_nodejs_heap_size_used_bytes{job="order-api"} / 1024 / 1024) > 850
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Node.js heap memory (>850MB)"
+          description: "Heap memory order-api mencapai {{ printf \"%.1f\" $value }} MB."

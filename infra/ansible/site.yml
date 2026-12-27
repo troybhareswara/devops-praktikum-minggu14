@@ -1,0 +1,9 @@
+---
+- name: Provision and deploy Order Processing Engine
+  hosts: app_servers
+  become: true
+  vars_files:
+    - vault.yml.example
+  roles:
+    - docker
+    - deploy

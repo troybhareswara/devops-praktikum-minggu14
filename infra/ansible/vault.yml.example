@@ -1,0 +1,10 @@
+---
+# Template variabel rahasia. Untuk produksi, salin ke vault.yml lalu enkripsi dengan:
+#   ansible-vault encrypt infra/ansible/vault.yml
+app_dir: /opt/order-processing-engine
+postgres_db: orders_db
+postgres_user: postgres
+postgres_password: CHANGE_ME_IN_VAULT
+grafana_admin_user: admin
+grafana_admin_password: CHANGE_ME_IN_VAULT
+image_tag: "1.0.0"

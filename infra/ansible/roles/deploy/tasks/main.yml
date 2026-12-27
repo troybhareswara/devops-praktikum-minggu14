@@ -1,0 +1,30 @@
+---
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write environment file on host
+  ansible.builtin.copy:
+    dest: "{{ app_dir }}/.env"
+    mode: "0600"
+    content: |
+      POSTGRES_DB={{ postgres_db }}
+      POSTGRES_USER={{ postgres_user }}
+      POSTGRES_PASSWORD={{ postgres_password }}
+      GRAFANA_ADMIN_USER={{ grafana_admin_user }}
+      GRAFANA_ADMIN_PASSWORD={{ grafana_admin_password }}
+      IMAGE_TAG={{ image_tag }}
+
+- name: Start Order Processing Engine stack
+  ansible.builtin.command:
+    cmd: docker compose -f deployments/docker-compose.yml up -d
+    chdir: "{{ app_dir }}"
+  changed_when: true
+
+- name: Run database migrations
+  ansible.builtin.command:
+    cmd: docker compose -f deployments/docker-compose.yml exec -T api npm run db:migrate
+    chdir: "{{ app_dir }}"
+  changed_when: true
