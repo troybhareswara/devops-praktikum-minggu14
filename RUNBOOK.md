@@ -4,7 +4,7 @@
 
 | Layanan | Image / Sumber | Port Internal | Port Eksternal |
 |---------|----------------|---------------|----------------|
-| frontend | `order-frontend:<tag>` (`nginx:1.27-alpine`) | 80 | 80 / 8080 |
+| frontend | `order-frontend:<tag>` (`nginx:alpine`) | 80 | 80 / 8080 |
 | api | `order-api:<tag>` | 3000 | 3000 |
 | worker | `order-api:<tag>` | — | — |
 | postgres | `postgres:16-alpine` | 5432 | — (internal) |
@@ -24,7 +24,7 @@
    git tag -a vX.Y.Z -m "chore(release): <ringkasan rilis>"
    git push origin vX.Y.Z
    ```
-3. Pantau workflow `CD Release Pipeline` (build & push ke GHCR), jalankan migrasi SQL (`docker compose -f deployments/docker-compose.yml exec -T api npm run db:migrate`), lalu pastikan `GET /healthz/ready` mengembalikan HTTP 200 dengan `"status":"ready"`. Setelah sehat, perbarui berkas `.last_good_release`.
+3. Pantau workflow `CD Release Pipeline` (build & push ke GHCR), jalankan migrasi SQL (`docker compose -f deployments/docker-compose.yml exec -T api node src/migrate.js`), lalu pastikan `GET /healthz/ready` mengembalikan HTTP 200 dengan `"status":"ready"`. Setelah sehat, perbarui berkas `.last_good_release`.
 
 ## 3. Prosedur Disaster Recovery & Rollback (< 3 Menit)
 

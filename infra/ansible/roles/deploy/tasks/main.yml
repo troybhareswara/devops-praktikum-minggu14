@@ -25,6 +25,6 @@
 
 - name: Run database migrations
   ansible.builtin.command:
-    cmd: docker compose -f deployments/docker-compose.yml exec -T api npm run db:migrate
+    cmd: docker compose -f deployments/docker-compose.yml exec -T api node src/migrate.js
     chdir: "{{ app_dir }}"
   changed_when: true
