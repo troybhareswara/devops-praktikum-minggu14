@@ -160,10 +160,14 @@ services:
     image: prom/node-exporter:v1.8.2
     container_name: ope-node-exporter
     restart: unless-stopped
-    command:
-      - "--path.rootfs=/host"
     volumes:
-      - /:/host:ro,rslave
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/host/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--path.rootfs=/host/rootfs"
     networks:
       - ope-net
 
