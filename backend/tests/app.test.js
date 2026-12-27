@@ -29,12 +29,16 @@ function makeTestApp(overrides = {}) {
 }
 
 describe('order-api HTTP routes', () => {
-  it('GET /healthz/live returns 200 ok', async () => {
+  it('GET /healthz/live returns 200 ok with release metadata', async () => {
     const app = makeTestApp();
     const res = await request(app).get('/healthz/live');
     expect(res.status).toBe(200);
     expect(res.body.status).toBe('ok');
     expect(res.body.service).toBe('order-api');
+    expect(res.body.version).toBe('1.0.0');
+    expect(res.body.release).toBe('v1.0.0');
+    expect(typeof res.body.uptimeSeconds).toBe('number');
+    expect(res.body.timestamp).toBeTruthy();
   });
 
   it('GET /healthz/ready returns 200 when postgres and redis are up', async () => {

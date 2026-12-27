@@ -83,6 +83,6 @@ jobs:
             export IMAGE_TAG="${{ needs.build-and-push.outputs.image_tag }}"
             docker compose -f deployments/docker-compose.yml pull api worker frontend
             docker compose -f deployments/docker-compose.yml up -d --no-deps api worker frontend
-            docker compose -f deployments/docker-compose.yml exec -T api npm run db:migrate
+            docker compose -f deployments/docker-compose.yml exec -T api node src/migrate.js
             curl -fsS http://localhost:3000/healthz/ready
             echo "${IMAGE_TAG}" > .last_good_release
