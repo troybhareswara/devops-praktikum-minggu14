@@ -29,10 +29,9 @@
 ## 3. Prosedur Disaster Recovery & Rollback (< 3 Menit)
 
 1. Cek versi stabil terakhir pada `.last_good_release` (saat ini: `1.0.0`).
-2. Jalankan perintah rollback tanpa menghapus volume basis data PostgreSQL:
+2. Jalankan perintah rollback dari root repositori tanpa menghapus volume basis data PostgreSQL:
    ```bash
-   cd deployments
-   IMAGE_TAG=1.0.0 docker compose up -d --no-deps api worker frontend
+   IMAGE_TAG=1.0.0 docker compose -f deployments/docker-compose.yml up -d --no-deps api worker frontend
    ```
 3. Verifikasi pemulihan layanan dan integritas basis data:
    ```bash
@@ -62,4 +61,4 @@
 - **MTTD (Deteksi)**    : **38,1 detik** sejak simulasi beban dimulai (`2026-12-27T13:15:03.671Z`) hingga alert `HighCpuUtilization` masuk status **`FIRING`** di Prometheus dan **`active`** di Alertmanager (`2026-12-27T13:15:41.151Z`; status `pending` tercatat pada detik ke-28,0 di CPU 83,5%).
 - **MTTR (Pemulihan)**  : **0,93 detik** sejak perintah rollback `IMAGE_TAG=1.0.0 docker compose up -d --no-deps api worker frontend` dijalankan (`2026-12-27T13:16:05.328Z`) hingga `GET /healthz/ready` kembali mengembalikan HTTP 200 dengan `"version":"1.0.0"` (`2026-12-27T13:16:06.259Z`). Seluruh **907 baris** pada tabel `orders` PostgreSQL tetap utuh.
 - **Akar Penyebab**     : Lonjakan beban terencana dari simulasi kesiapan Flash Sale melalui endpoint diagnostik `POST /api/v1/diagnostics/cpu-stress` (durasi 65 detik) bersamaan dengan burst **906 request `POST /api/v1/orders`** (906/906 sukses HTTP 201), mendorong CPU `order-api` mencapai **91,7%**, Memory Heap **27,99 MB**, dan RPS **24,3 req/s**.
-- **Tindak Lanjut**     : Konfigurasi webhook Discord/Telegram di Alertmanager dikelola lewat secret/konfigurasi lokal di luar Git agar tidak terjadi kebocoran kredensial.
+- **Tindak Lanjut**     : Verifikasi pengiriman notifikasi real-time ke Discord pribadi (`Order Alert Bot`) telah dikonfirmasi (`[FIRING:1] HighCpuUtilization` pada CPU **89,3%** dan `[RESOLVED]`, lihat `docs/evidence/04-alert-firing.png`). Konfigurasi webhook di Alertmanager dikelola secara lokal/di luar Git agar tidak terjadi kebocoran kredensial.

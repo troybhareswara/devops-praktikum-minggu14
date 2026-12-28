@@ -24,7 +24,7 @@ order-processing-engine/
 |-- infra/
 |   |-- terraform/          # main.tf, security.tf, variables.tf, outputs.tf
 |   `-- ansible/            # site.yml, roles/, vault.yml.example
-|-- docs/evidence/          # 4 tangkapan layar bukti pengujian
+|-- docs/evidence/          # 4 bukti tangkapan layar pengujian (Grafana: 2 panel terpisah)
 |-- RUNBOOK.md              # Panduan operasional & disaster recovery
 `-- README.md               # Dokumentasi arsitektur & tautan
 ```
@@ -37,9 +37,14 @@ order-processing-engine/
 - Grafana Dashboard: `http://localhost:3001`
 - Alertmanager: `http://localhost:9093`
 
-## Dokumen Operasional
+## Dokumen Operasional & Tautan Verifikasi
 
-Lihat [RUNBOOK.md](./RUNBOOK.md) untuk peta port, prosedur rilis SemVer, langkah rollback `< 3 menit`, panduan triage alert, dan hasil pencatatan MTTD/MTTR.
+- [RUNBOOK.md](./RUNBOOK.md) — peta port, prosedur rilis SemVer, langkah rollback `< 3 menit`, panduan triage alert, dan hasil pencatatan MTTD/MTTR.
+- [Pull Request #1 (Merged — 5/5 Checks Hijau)](https://github.com/troybhareswara/devops-praktikum-minggu14/pull/1)
+- [GitHub Actions (CI, DevSecOps, & CD)](https://github.com/troybhareswara/devops-praktikum-minggu14/actions)
+- [Tag Rilis SemVer `v1.1.0`](https://github.com/troybhareswara/devops-praktikum-minggu14/releases/tag/v1.1.0)
+
+> *Catatan keamanan: `infra/ansible/vault.yml.example`, `infra/terraform/vars.example`, dan `deployments/monitoring/alertmanager.yml` sengaja tidak menyimpan kredensial/webhook asli agar repositori bebas kebocoran rahasia.*
 
 ## Ringkasan Hasil Pengujian
 
